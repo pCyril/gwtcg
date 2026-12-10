@@ -155,6 +155,7 @@ export async function openBooster(
             "LOCATION",
             "ITEM",
             "WEAPON",
+            "ARMOR",
             "LORE",
           ])
         : await drawStandardPool(STANDARD_BOOSTER_SIZE, ["SKILL"], user.startingProfession!);

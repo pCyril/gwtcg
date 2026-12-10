@@ -17,7 +17,8 @@ import {
  *
  * Weapons are ranked among themselves by popularity only, from Common to
  * Legendary (no "unique item" bonus, no Mythic - an admin picks Mythic weapons
- * by hand). Admin-locked cards keep their hand-set rarity.
+ * by hand). Fissure (Obsidian) armor is always Mythic. Admin-locked cards
+ * keep their hand-set rarity.
  */
 export async function recomputeRarity(log: (message: string) => void = console.log): Promise<number> {
   log("Recomputing rarity...");
@@ -48,6 +49,8 @@ export async function recomputeRarity(log: (message: string) => void = console.l
         isBoss: Boolean(attrs.isBoss),
         isUniqueGreenItem: Boolean(attrs.isUnique),
         isMajorLoreCharacter: Boolean(attrs.isMajorLoreCharacter),
+        // Fissure armor = the wiki's "<Profession> Obsidian armor" pages.
+        isFissureArmor: card.family === "ARMOR" && /\bObsidian armor$/.test(card.wikiPage.title),
       };
       return {
         id: card.id,

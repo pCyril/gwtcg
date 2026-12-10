@@ -6,7 +6,7 @@ import type { CardFamily } from "@prisma/client";
 import { optimizeCardArt, sniffImageMimeType } from "./cardArtOptimizer";
 
 // Matches the fixed family order shown in the collection filters.
-const FAMILY_ORDER: CardFamily[] = ["SKILL", "BOSS", "HERO_NPC", "LOCATION", "ITEM", "WEAPON", "LORE"];
+const FAMILY_ORDER: CardFamily[] = ["SKILL", "BOSS", "HERO_NPC", "LOCATION", "ITEM", "WEAPON", "ARMOR", "LORE"];
 
 export const MAX_FILE_SIZE_BYTES = 8 * 1024 * 1024;
 // Animated GIFs are much heavier than a still image - keep nginx's client_max_body_size (deploy/) above this.

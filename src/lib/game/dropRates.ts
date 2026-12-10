@@ -28,7 +28,7 @@ export interface DropRates {
   families: FamilyDropRate[];
 }
 
-const FAMILY_ORDER = ["SKILL", "BOSS", "HERO_NPC", "LOCATION", "ITEM", "WEAPON", "LORE"];
+const FAMILY_ORDER = ["SKILL", "BOSS", "HERO_NPC", "LOCATION", "ITEM", "WEAPON", "ARMOR", "LORE"];
 
 /**
  * What a standard booster actually does: a rarity tier is drawn first (per

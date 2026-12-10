@@ -55,6 +55,8 @@ export interface DataBonusInput {
   isBoss?: boolean;
   isUniqueGreenItem?: boolean;
   isMajorLoreCharacter?: boolean;
+  /** Fissure (Obsidian) armor - the game's most prestigious armor, always Mythic. */
+  isFissureArmor?: boolean;
 }
 
 export function dataBonus(input: DataBonusInput): number {
@@ -73,6 +75,7 @@ export function dataBonus(input: DataBonusInput): number {
  */
 export function forcedRarityFor(input: DataBonusInput): Rarity | undefined {
   if (input.isMajorLoreCharacter) return "MYTHIC";
+  if (input.isFissureArmor) return "MYTHIC";
   if (input.isUniqueGreenItem) return "LEGENDARY";
   return undefined;
 }

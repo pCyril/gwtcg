@@ -2,11 +2,12 @@
  * Import/update cards from the Guild Wars 1 wiki.
  *
  * Usage:
- *   npx tsx scripts/sync-wiki.ts             # skills + bosses + heroes + weapons + locations + items + lore
+ *   npx tsx scripts/sync-wiki.ts             # skills + bosses + heroes + weapons + armor + locations + items + lore
  *   npx tsx scripts/sync-wiki.ts --only=skills
  *   npx tsx scripts/sync-wiki.ts --only=bosses
  *   npx tsx scripts/sync-wiki.ts --only=heroes
  *   npx tsx scripts/sync-wiki.ts --only=weapons
+ *   npx tsx scripts/sync-wiki.ts --only=armor
  *   npx tsx scripts/sync-wiki.ts --only=locations
  *   npx tsx scripts/sync-wiki.ts --only=items
  *   npx tsx scripts/sync-wiki.ts --only=lore
@@ -20,6 +21,7 @@ import { WikiClient, pageUrl } from "@/lib/wiki/client";
 import { parseSkill } from "@/lib/wiki/parseSkill";
 import { parseNpc } from "@/lib/wiki/parseNpc";
 import { parseWeapon } from "@/lib/wiki/parseWeapon";
+import { parseArmor } from "@/lib/wiki/parseArmor";
 import { parseLocation } from "@/lib/wiki/parseLocation";
 import { parseItem } from "@/lib/wiki/parseItem";
 import { parseLore } from "@/lib/wiki/parseLore";
@@ -103,6 +105,22 @@ const WEAPON_SKIN_CATEGORIES = [
 
 const WEAPON_CATEGORIES = [...UNIQUE_WEAPON_CATEGORIES, ...WEAPON_SKIN_CATEGORIES];
 
+// One card per profession armor art ("Warrior Ascalon armor", "Monk Elite
+// Sunspear armor", ...). Overview/helm pages in these categories have no
+// {{Armor art infobox}} and are skipped by the parser.
+const ARMOR_CATEGORIES = [
+  "Category:Warrior armor",
+  "Category:Ranger armor",
+  "Category:Monk armor",
+  "Category:Necromancer armor",
+  "Category:Mesmer armor",
+  "Category:Elementalist armor",
+  "Category:Assassin armor",
+  "Category:Ritualist armor",
+  "Category:Paragon armor",
+  "Category:Dervish armor",
+].map((c) => c.replace(/ /g, "_"));
+
 // Every location "type" as its own wiki category (no single umbrella category
 // covers them all - confirmed live: Lion's Arch is in "Ports", Doomlore
 // Shrine in "Towns", neither in "Outposts" despite being outpost-like).
@@ -185,6 +203,12 @@ function itemExtract(parsed: NonNullable<ReturnType<typeof parseItem>>): string 
   if (parsed.profession) parts.push(`${parsed.profession}.`);
   if (parsed.campaign) parts.push(`Campaign: ${parsed.campaign}.`);
   return parts.filter(Boolean).join(" ") || "Item.";
+}
+
+function armorExtract(parsed: NonNullable<ReturnType<typeof parseArmor>>): string {
+  const parts: string[] = [`${parsed.isElite ? "Prestige armor" : "Armor"}${parsed.profession ? ` (${parsed.profession})` : ""}.`];
+  if (parsed.campaign) parts.push(`Campaign: ${parsed.campaign}.`);
+  return parts.join(" ");
 }
 
 function weaponExtract(parsed: NonNullable<ReturnType<typeof parseWeapon>>): string {
@@ -411,6 +435,12 @@ async function main() {
 
   if (!only || only === "weapons") {
     await syncWeaponFamily(client);
+  }
+
+  if (!only || only === "armor") {
+    // Armor pages are mostly an infobox plus a crafting table, so the usual
+    // 300-char floor is lowered like for weapons.
+    await syncFamily(client, ARMOR_CATEGORIES, "ARMOR", parseArmor, armorExtract, (p) => ({ ...p }), 60);
   }
 
   if (!only || only === "locations") {

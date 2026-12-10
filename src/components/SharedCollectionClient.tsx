@@ -11,7 +11,7 @@ import { RARITY_STYLES, rarityLabelKey, familyLabelKey, type RarityKey } from "@
 import { useLocale } from "@/lib/i18n/LocaleContext";
 import type { TranslationKey } from "@/lib/i18n/translations";
 
-const FAMILY_KEYS = ["SKILL", "BOSS", "HERO_NPC", "LOCATION", "ITEM", "WEAPON", "LORE"];
+const FAMILY_KEYS = ["SKILL", "BOSS", "HERO_NPC", "LOCATION", "ITEM", "WEAPON", "ARMOR", "LORE"];
 const RARITY_KEYS = Object.keys(RARITY_STYLES) as RarityKey[];
 const SORT_KEYS = ["recent", "family", "rarity", "dropRate", "copies"];
 

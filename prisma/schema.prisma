@@ -32,6 +32,7 @@ enum CardFamily {
   LOCATION
   ITEM
   WEAPON
+  ARMOR
   LORE
 }
 

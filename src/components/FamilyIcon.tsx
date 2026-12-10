@@ -1,4 +1,4 @@
-import { Zap, Skull, UserRound, MapPin, Package, Swords, BookOpen, Shapes } from "lucide-react";
+import { Zap, Skull, UserRound, MapPin, Package, Swords, Shield, BookOpen, Shapes } from "lucide-react";
 
 /**
  * Small lucide-react glyph used as the card illustration's centerpiece when
@@ -18,6 +18,8 @@ export function FamilyIcon({ family, className }: { family: string; className?: 
       return <Package className={className} strokeWidth={2} />;
     case "WEAPON":
       return <Swords className={className} strokeWidth={2} />;
+    case "ARMOR":
+      return <Shield className={className} strokeWidth={2} />;
     case "LORE":
       return <BookOpen className={className} strokeWidth={2} />;
     default:

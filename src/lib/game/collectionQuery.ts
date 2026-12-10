@@ -4,7 +4,7 @@ import type { CardFamily, Rarity } from "@prisma/client";
 
 // Matches the fixed family/rarity option order shown in the collection filters,
 // so sorting by either reads as grouped tiers rather than arbitrary/alphabetical.
-const FAMILY_ORDER: CardFamily[] = ["SKILL", "BOSS", "HERO_NPC", "LOCATION", "ITEM", "WEAPON", "LORE"];
+const FAMILY_ORDER: CardFamily[] = ["SKILL", "BOSS", "HERO_NPC", "LOCATION", "ITEM", "WEAPON", "ARMOR", "LORE"];
 const RARITY_ORDER: Rarity[] = ["MYTHIC", "LEGENDARY", "EPIC", "RARE", "UNCOMMON", "COMMON"];
 
 // Infinite scroll is cumulative, not offset-based: `page` means "how many

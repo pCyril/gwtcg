@@ -72,6 +72,7 @@ export const translations = {
     "family.LOCATION": "Lieu",
     "family.ITEM": "Objet",
     "family.WEAPON": "Arme",
+    "family.ARMOR": "Armure",
     "family.LORE": "Lore",
 
     // Shared error codes (reused across trade/auction/discard/art/auth)
@@ -202,7 +203,7 @@ export const translations = {
     "drops.assign.skills": "Compétences : une compétence Élite est Mythique, une compétence réservée au PvE d'Eye of the North est Légendaire, toutes les autres sont Communes.",
     "drops.assign.weapons": "Armes : chaque arme est une seule carte. Les armes sont classées entre elles selon la popularité de leur page sur le wiki, de Commune à Légendaire ; les armes Mythiques sont choisies à la main.",
     "drops.assign.heroes": "Héros et PNJ : les personnages majeurs de l'histoire sont Mythiques.",
-    "drops.assign.others": "Boss, lieux, objets et lore : la rareté dépend de la popularité de leur page sur le wiki (nombre de liens vers la page, longueur) avec des bonus pour les boss et les élites. Les plus connus sont les plus rares.",
+    "drops.assign.others": "Boss, lieux, objets, armures et lore : la rareté dépend de la popularité de leur page sur le wiki (nombre de liens vers la page, longueur) avec des bonus pour les boss et les élites (dont les armures élites). Les armures des Fissures sont toujours Mythiques. Les plus connus sont les plus rares.",
     "drops.boosters.title": "Les boosters",
     "drops.boosters.standard": "Tu disposes de {count} boosters standard. Ils se rechargent tous d'un coup, {minutes} minutes après ta dernière ouverture.",
     "drops.boosters.profession": "En choisissant ta profession de départ, tu reçois un booster Profession offert : il ne contient que des compétences de cette profession.",
@@ -326,6 +327,7 @@ export const translations = {
     "art.subject.LOCATION": "un lieu / paysage",
     "art.subject.ITEM": "un objet",
     "art.subject.WEAPON": "une arme",
+    "art.subject.ARMOR": "une armure portée par un personnage",
     "art.subject.LORE": "une scène narrative",
     "art.subject.default": "un sujet",
 
@@ -513,6 +515,7 @@ export const translations = {
     "family.LOCATION": "Location",
     "family.ITEM": "Item",
     "family.WEAPON": "Weapon",
+    "family.ARMOR": "Armor",
     "family.LORE": "Lore",
 
     "error.INVALID_EMAIL": "Invalid email address. Expected format: name@example.com",
@@ -637,7 +640,7 @@ export const translations = {
     "drops.assign.skills": "Skills: an Elite skill is Mythic, a PvE-only skill from Eye of the North is Legendary, and every other skill is Common.",
     "drops.assign.weapons": "Weapons: every weapon is a single card. Weapons are ranked against each other by how popular their wiki page is, from Common to Legendary; Mythic weapons are picked by hand.",
     "drops.assign.heroes": "Heroes and NPCs: the story's major characters are Mythic.",
-    "drops.assign.others": "Bosses, locations, items and lore: rarity depends on how popular their wiki page is (number of links to it, length), with bonuses for bosses and elites. The best-known ones are the rarest.",
+    "drops.assign.others": "Bosses, locations, items, armor and lore: rarity depends on how popular their wiki page is (number of links to it, length), with bonuses for bosses and elites (including elite armor). Fissure armor is always Mythic. The best-known ones are the rarest.",
     "drops.boosters.title": "Boosters",
     "drops.boosters.standard": "You have {count} standard boosters. They all refill at once, {minutes} minutes after your last opening.",
     "drops.boosters.profession": "When you choose your starting profession you get a free Profession booster: it only contains skills of that profession.",
@@ -758,6 +761,7 @@ export const translations = {
     "art.subject.LOCATION": "a location / landscape",
     "art.subject.ITEM": "an item",
     "art.subject.WEAPON": "a weapon",
+    "art.subject.ARMOR": "a suit of armor worn by a character",
     "art.subject.LORE": "a narrative scene",
     "art.subject.default": "a subject",
 

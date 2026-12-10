@@ -11,6 +11,15 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "2026-12-10",
+    fr: [
+      "Nouveau type de carte : les armures ! Chaque style d'armure de chaque profession (Armure d'Ascalon du Guerrier, Armure élite des Lanciers du Soleil du Moine...) devient une carte, qui peut sortir des boosters standard. Un filtre « Armure » est disponible dans la collection, et les armures élites/de prestige sont plus rares. Les armures des Fissures sont toujours Mythiques.",
+    ],
+    en: [
+      "New card type: armor! Every armor style of every profession (Warrior Ascalon armor, Monk Elite Sunspear armor...) is now a card that can drop from standard boosters. An \"Armor\" filter is available in the collection, and elite/prestige armor is rarer. Fissure armor is always Mythic.",
+    ],
+  },
+  {
     date: "2026-11-21",
     fr: [
       "Les illustrations envoyées par les joueurs sont maintenant allégées automatiquement : les cartes s'affichent plus vite, sans différence visible. Les GIF animés ne sont pas touchés.",
