@@ -27,6 +27,7 @@ const INFO_LINKS: NavLink[] = [
 
 const adminLinks = (pendingArt: number): NavLink[] => [
   { href: "/admin/art", label: "nav.moderation", badge: pendingArt, badgeLabel: "nav.pendingArt" },
+  { href: "/admin/missing-art", label: "nav.missingArt" },
   { href: "/admin/stats", label: "nav.stats" },
 ];
 
